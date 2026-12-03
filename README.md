@@ -24,7 +24,7 @@ Open http://localhost:3000. Run `npm run build` to check the production build.
 
 ## Original visual asset
 
-`public/handbridge-hero.png` is the **approved original HandBridge mockup** (1671 × 941). The homepage uses the real provided art instead of trying to remake the characters with unrelated stock assets. On desktop, accessible clickable overlays match the locations of the original buttons and navigation. The approved art is a **single flattened illustration**, not a rigged 3D model, so it can't support independent hand/finger motion; subtle entrance, glow and parallax effects are implemented instead. Mobile has functional live-text content alongside the original visual.
+`public/handbridge-hero.webp` should contain the **approved original HandBridge mockup** (1671 × 941). Add the optimized hero image from the downloadable project ZIP before deploying the GitHub branch. The homepage uses the real provided art instead of trying to remake the characters with unrelated stock assets. On desktop, accessible clickable overlays match the locations of the original buttons and navigation. The approved art is a **single flattened illustration**, not a rigged 3D model, so it can't support independent hand/finger motion; subtle entrance, glow and parallax effects are implemented instead. Mobile has functional live-text content alongside the original visual.
 
 ## Prototype boundaries
 
