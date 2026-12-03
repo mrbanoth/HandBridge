@@ -1,14 +1,30 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, HeartHandshake, Menu, X, Instagram, Linkedin, Mail } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, HeartHandshake, Menu, X, Instagram, Linkedin, Mail, Sun, Moon } from "lucide-react";
+import { useEffect, useState } from "react";
 const links = [ {href:"/", label:"Home"}, {href:"/how-it-works", label:"How It Works"}, {href:"/requests", label:"Requests"}, {href:"/volunteers", label:"Volunteers"}, {href:"/about", label:"About"} ];
 export default function SiteChrome({children}:{children:React.ReactNode}) {
   const path = usePathname();
   const [open,setOpen] = useState(false);
+  const [theme,setTheme] = useState<"dark"|"light">("dark");
+  useEffect(()=>{
+    const saved=window.localStorage.getItem("handbridge-theme");
+    const next=saved==="light"?"light":"dark";
+    document.documentElement.dataset.theme=next;
+    setTheme(next);
+  },[]);
+  function toggleTheme(){
+    const next=theme==="dark"?"light":"dark";
+    document.documentElement.dataset.theme=next;
+    window.localStorage.setItem("handbridge-theme",next);
+    setTheme(next);
+  }
   const isHome = path === "/";
   return <>
+    <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme==="dark"?"light":"dark"} theme`} title={`Switch to ${theme==="dark"?"light":"dark"} theme`}>
+      {theme==="dark"?<Sun size={19}/>:<Moon size={19}/>}<span>{theme==="dark"?"Light":"Dark"}</span>
+    </button>
     <header className={`site-header ${isHome ? "site-header-home" : ""}`}>
       <div className="shell header-inner">
         <Link href="/" className="brand" aria-label="HandBridge home" onClick={()=>setOpen(false)}><span className="brand-icon"><HeartHandshake size={28} strokeWidth={2.4}/></span><span>Hand<span>Bridge</span></span></Link>
