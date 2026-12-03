@@ -1,0 +1,15 @@
+"use client";
+import Link from "next/link";
+import { useParams, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ArrowLeft, BadgeCheck, CalendarDays, CheckCircle2, Heart, MapPin, MessageCircle, Share2 } from "lucide-react";
+import { HelpRequest, currency } from "@/lib/data";
+import { getRequests } from "@/lib/store";
+export default function RequestDetail(){
+ const params=useParams(); const qs=useSearchParams(); const [item,setItem]=useState<HelpRequest|null|undefined>(undefined);const [showInterest,setShowInterest]=useState(false);const [copied,setCopied]=useState(false);
+ useEffect(()=>{setItem(getRequests().find(r=>r.id===decodeURIComponent(String(params.id))))},[params.id]);
+ async function share(){try{await navigator.clipboard.writeText(window.location.href);setCopied(true)}catch{setCopied(false)}}
+ if(item===undefined)return <div className="shell loading-state">Loading request…</div>;
+ if(!item)return <section className="shell empty-state detail-missing"><h1>Request not found</h1><p>It may only exist in a different browser.</p><Link href="/requests" className="pill-button">Explore requests</Link></section>;
+ return <section className="shell detail-page"><Link href="/requests" className="back-link"><ArrowLeft size={17}/> Back to requests</Link>{qs.get("created")==="1"&&<div className="success-banner"><CheckCircle2 size={20}/> Your request is posted in this browser. You can find it on the community board.</div>}<div className="detail-layout"><article className="detail-main"><div className="detail-tags"><span>{item.category}</span><span className={item.type==="Paid"?"tag-paid":""}>{item.type==="Paid"?`Paid · ${currency(item.budget||0)}`:"Volunteer opportunity"}</span></div><h1>{item.title}</h1><div className="detail-meta"><span><MapPin size={17}/>{item.location}</span><span><CalendarDays size={17}/>{item.createdAt}</span><span><BadgeCheck size={17}/>{item.status}</span></div><div className="detail-description"><h2>About this request</h2><p>{item.description}</p></div><div className="detail-help"><Heart size={24}/><div><strong>Kindness can start here.</strong><p>Make sure you agree on the details and choose a safe, public meeting location whenever possible.</p></div></div></article><aside className="detail-aside"><div className="avatar">{item.postedBy.charAt(0).toUpperCase()}</div><span>Posted by</span><h3>{item.postedBy}</h3><p>This is a demo community listing. Profiles and messages are not connected to a live service.</p><button type="button" className="pill-button wide" onClick={()=>setShowInterest(!showInterest)}><MessageCircle size={18}/> I can help</button>{showInterest&&<div className="interest-panel"><strong>Thanks for offering!</strong><p>Messaging isn&apos;t enabled in this demo yet. In production, this button will start a secure conversation.</p></div>}<button type="button" className="outline-button wide" onClick={share}><Share2 size={17}/>{copied?"Link copied":"Share request"}</button></aside></div></section>;
+}
